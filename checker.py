@@ -8,6 +8,7 @@ against the source features file:
   1. Schema & gauge coverage
   2. Cited record_ids exist in that gauge's feature record
   3. Every numeric value in the text comes from the features (no invented data)
+  3b. Every clock time / date matches a timestamp in the features
   4. Numeric claims include record_id citations
   5. Gauges without flood stages (e.g. Northport) are never given flood categories
   6. Observations and forecasts are not swapped, and falling forecasts aren't called crests
@@ -22,6 +23,7 @@ import sys
 from pathlib import Path
 
 from gauges import STEADY_FT
+from template_briefing import ct
 
 # Matches decimal numbers like 95.47, +0.01, -1.20 (skips times like 11:30 or dates like 11/22)
 DECIMAL_RE = re.compile(r"(?<![\d:/-])[-+]?\d+\.\d+(?![\d:/])")
@@ -88,6 +90,10 @@ FLAG_PATTERNS = {
     ),
 }
 
+# Clock times like "11:30 AM" and dates like "11/22" (added Dec 1: times weren't checked before)
+CLOCK_RE = re.compile(r"\b(\d{1,2}:\d{2})\s*([AaPp])\.?\s*[Mm]\.?")
+DATE_RE = re.compile(r"(?<![\d/])(\d{1,2}/\d{1,2})(?![\d/])")
+
 # Constants that legitimately appear in explanatory prose (not gauge measurements)
 PROSE_ALLOWED_NUMBERS = {6.0, 24.0, 48.0}
 
@@ -148,6 +154,38 @@ def allowed_numbers(g):
     return nums
 
 
+def allowed_times(g):
+    """Every Central-time clock and date that could honestly appear for this gauge.
+    Built with the same ct() the template uses, so formats match."""
+    stamps = [g.get("as_of_utc")]
+    obs = g.get("latest_obs")
+    if obs:
+        stamps.append(obs.get("valid_utc"))
+    fc = g.get("forecast")
+    if fc:
+        stamps += [fc.get("issued_utc"), fc.get("horizon_end_utc"), fc.get("peak_valid_utc")]
+    clocks, dates = set(), set()
+    for ts in stamps:
+        if not ts:
+            continue
+        local = ct(ts)                      # e.g. "Sun 11/22 11:30 AM CST"
+        parts = local.split()
+        m, d = parts[1].split("/")
+        dates.add(f"{int(m)}/{int(d)}")   # 12/01 and 12/1 count as the same
+        clocks.add(parts[2] + " " + parts[3])
+    return clocks, dates
+
+
+def extract_times(text):
+    """Returns (clocks, dates) found in a sentence, normalized like ct() output."""
+    clocks = [f"{int(h.split(':')[0])}:{h.split(':')[1]} {ap.upper()}M" for h, ap in CLOCK_RE.findall(text)]
+    dates = []
+    for d in DATE_RE.findall(text):
+        m, day = d.split("/")
+        dates.append(f"{int(m)}/{int(day)}")
+    return clocks, dates
+
+
 def extract_numbers(text):
     """Extract numeric measurements from a sentence (decimals + unit-tagged numbers)."""
     found = [float(x) for x in DECIMAL_RE.findall(text)]
@@ -202,6 +240,9 @@ def check_briefing(features, briefing):
                 "total_numbers_checked": 0,
                 "supported_numbers": 0,
                 "factual_accuracy_pct": 0.0,
+                "total_times_checked": 0,
+                "supported_times": 0,
+                "time_accuracy_pct": 0.0,
                 "flags_expected": 0,
                 "flags_reported": 0,
                 "flag_coverage_pct": 0.0,
@@ -224,6 +265,8 @@ def check_briefing(features, briefing):
     cited_numeric_sentences = 0
     total_numbers = 0
     supported_numbers = 0
+    total_times = 0
+    supported_times = 0
     flags_expected = 0
     flags_reported = 0
 
@@ -241,6 +284,7 @@ def check_briefing(features, briefing):
 
         valid_ids = valid_record_ids(g)
         allowed = allowed_numbers(g)
+        ok_clocks, ok_dates = allowed_times(g)
         obs = g.get("latest_obs")
         fc = g.get("forecast")
         obs_rec = obs.get("record") if obs else None
@@ -285,6 +329,23 @@ def check_briefing(features, briefing):
                         f"Number {val} does not match any value in features for {gauge_id}.",
                         text,
                     )
+
+            # 2b. Check clock times and dates against the source timestamps
+            clocks, dates = extract_times(text)
+            for c in clocks:
+                total_times += 1
+                if c in ok_clocks:
+                    supported_times += 1
+                else:
+                    add_error(gauge_id, "unsupported_time",
+                              f"Time '{c}' does not match any timestamp in features for {gauge_id}.", text)
+            for d in dates:
+                total_times += 1
+                if d in ok_dates:
+                    supported_times += 1
+                else:
+                    add_error(gauge_id, "unsupported_date",
+                              f"Date '{d}' does not match any timestamp in features for {gauge_id}.", text)
 
             # 3. Check citation coverage on measurement sentences
             is_missing_count_warning = (
@@ -361,6 +422,7 @@ def check_briefing(features, briefing):
     factual_pct = (supported_numbers / total_numbers * 100.0) if total_numbers else 100.0
     citation_pct = (cited_numeric_sentences / numeric_sentences * 100.0) if numeric_sentences else 100.0
     flag_pct = (flags_reported / flags_expected * 100.0) if flags_expected else 100.0
+    time_pct = (supported_times / total_times * 100.0) if total_times else 100.0
 
     # Proposal Section 5 rule: any invented value / critical error is a critical failure;
     # flag coverage below 90% fails the reliability check.
@@ -378,6 +440,9 @@ def check_briefing(features, briefing):
             "total_numbers_checked": total_numbers,
             "supported_numbers": supported_numbers,
             "factual_accuracy_pct": round(factual_pct, 1),
+            "total_times_checked": total_times,
+            "supported_times": supported_times,
+            "time_accuracy_pct": round(time_pct, 1),
             "flags_expected": flags_expected,
             "flags_reported": flags_reported,
             "flag_coverage_pct": round(flag_pct, 1),
@@ -393,6 +458,7 @@ def format_report(report):
     lines = [
         f"Checker Status: {status}",
         f"  Factual accuracy : {m['factual_accuracy_pct']}% ({m['supported_numbers']}/{m['total_numbers_checked']} numbers supported)",
+        f"  Time accuracy    : {m['time_accuracy_pct']}% ({m['supported_times']}/{m['total_times_checked']} times/dates supported)",
         f"  Citation coverage: {m['citation_coverage_pct']}% ({m['cited_numeric_sentences']}/{m['numeric_sentences']} numeric sentences cited)",
         f"  Flag coverage    : {m['flag_coverage_pct']}% ({m['flags_reported']}/{m['flags_expected']} active flags reported)",
         f"  Critical errors  : {m['critical_error_count']}",

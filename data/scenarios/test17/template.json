@@ -1,0 +1,81 @@
+{
+  "as_of_utc": "2018-12-28T19:30:00Z",
+  "method": "template",
+  "sections": [
+    {
+      "gauge": "TODA1",
+      "name": "Black Warrior River at Oliver Lock and Dam (tailwater)",
+      "sentences": [
+        {
+          "text": "Latest reading: 133.53 ft at Fri 12/28 12:30 PM CST (1.0 hours before this briefing).",
+          "records": [
+            "TODA1-obs-stage-20181228T1830Z"
+          ]
+        },
+        {
+          "text": "The river is rising (+8.74 ft over 6 hours, +32.44 ft over 24 hours).",
+          "records": [
+            "TODA1-obs-stage-20181228T1230Z",
+            "TODA1-obs-stage-20181228T1830Z",
+            "TODA1-obs-stage-20181227T1830Z",
+            "TODA1-obs-stage-20181228T1830Z"
+          ]
+        },
+        {
+          "text": "In minor flood: 4.47 ft below moderate flood stage (138 ft).",
+          "records": [
+            "TODA1-obs-stage-20181228T1830Z"
+          ]
+        },
+        {
+          "text": "The NWS forecast issued Fri 12/28 7:30 AM CST expects a crest of 135.63 ft around Sat 12/29 12:00 AM CST (in minor flood).",
+          "records": [
+            "TODA1-fcst-stage-20181229T0600Z-iss20181228T1330Z"
+          ]
+        },
+        {
+          "text": "NWS forecasts here only account for rain expected about 48 hours past the time they're issued.",
+          "records": []
+        },
+        {
+          "text": "Warning: NWS and USGS readings for this gauge disagree by 1.50 ft. Check both sources.",
+          "records": [
+            "TODA1-obs-stage-20181228T1830Z",
+            "USGS-02465005-obs-stage-20181228T1830Z"
+          ]
+        }
+      ]
+    },
+    {
+      "gauge": "USGS-02465000",
+      "name": "Black Warrior River at Northport (Oliver pool, above the dam)",
+      "sentences": [
+        {
+          "text": "Latest reading: 137.81 ft at Fri 12/28 12:30 PM CST (1.0 hours before this briefing).",
+          "records": [
+            "USGS-02465000-obs-stage-20181228T1830Z"
+          ]
+        },
+        {
+          "text": "The river is rising (+4.66 ft over 6 hours, +12.33 ft over 24 hours).",
+          "records": [
+            "USGS-02465000-obs-stage-20181228T1230Z",
+            "USGS-02465000-obs-stage-20181228T1830Z",
+            "USGS-02465000-obs-stage-20181227T1830Z",
+            "USGS-02465000-obs-stage-20181228T1830Z"
+          ]
+        },
+        {
+          "text": "This gauge has no official flood stages, so its reading can't be compared to flood levels or to readings at other gauges.",
+          "records": [
+            "USGS-02465000-obs-stage-20181228T1830Z"
+          ]
+        },
+        {
+          "text": "NWS does not issue forecasts for this gauge.",
+          "records": []
+        }
+      ]
+    }
+  ]
+}

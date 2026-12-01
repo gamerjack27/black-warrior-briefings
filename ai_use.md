@@ -36,3 +36,14 @@ Our proposal said we'd keep track of what AI generated, how we checked it, and w
 - **AI's own tests:** syntax-checked all 4 Python files and ran all 10 unit tests (checker passing on the template baseline and warning flags, catching invented numbers, invalid record IDs, false crests, Northport flood categories, and omitted flags, plus mocked LLM self-repair retry). Also ran `checker.py` on the real Nov 22 `features_2026-11-22T18-00-00Z.json` and `template_2026-11-22T18-00-00Z.json` (PASS: 15/15 numbers supported, 5/5 numeric sentences cited, 1/1 active flags reported, 0 critical errors) and verified an end-to-end mocked LLM save + checker pass.
 - **Our check:** uploaded all files to `main` on GitHub and verified repo placement. [Add your local `pytest`, live-API `llm_briefing.py`, and `streamlit run app.py` check results here once run.]
 - **Corrections:** [Record any prompt, checker, or UI edits you make after running live LLM tests.]
+
+## scenarios.py (Dec 1)
+
+- **Tool:** Claude
+- **What it made:** builds the 30 evaluation scenarios (10 dev, 20 held-out test) in `data/scenarios/`: real replays from our archived forecasts (Nov 22-30), replays of the Feb 2019 and Dec 2018 floods from USGS history, and broken versions with one planted problem each (stale forecast, NWS/USGS conflict, missing readings, delayed USGS readings, no forecast, reading gaps). Flood forecasts are constructed from what the river actually did next (no 2018-19 NWS forecasts were archived), and each scenario's `meta.json` says so.
+- **AI's own tests:** ran on our real archived data plus made-up flood curves; all 30 built and every planted problem raised its expected flag. Template briefing on a flood scenario passed the checker.
+- **Our check:** ran on real data including USGS history for both floods. All 30 built, every planted problem raised its flag. Checked data completeness around each flood: 961/960 expected readings, longest gap 15 min.
+- **Corrections:**
+  - First version centered flood scenarios on the crest times from the NWS gauge info. Our real USGS data showed those times are off, so "6 hours after crest" landed while the river was still rising (108 ft). Changed to center on the peak in the actual readings. NWS lists 131.54 ft at 09:30Z for Feb 2019, but USGS hits exactly 131.54 at 15:30Z, which is 6 hours later and looks like a local time labeled as UTC. For Dec 2018, NWS lists 138.78 ft on Dec 28 but USGS peaks at 135.7 ft on Dec 29.
+  - Old USGS readings have no real publish time, so the first version treated them as 0 hours old. Changed to assume the ~54 min delay measured on live data.
+  - Not an AI error, but logged here: `fetch_usgs.py` on GitHub was accidentally a copy of `normalize.py` from Nov 24 to Dec 1 (a file mix-up on our side). Fixed Dec 1.

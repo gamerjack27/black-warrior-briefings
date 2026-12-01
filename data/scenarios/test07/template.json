@@ -1,0 +1,81 @@
+{
+  "as_of_utc": "2026-11-27T18:00:00Z",
+  "method": "template",
+  "sections": [
+    {
+      "gauge": "TODA1",
+      "name": "Black Warrior River at Oliver Lock and Dam (tailwater)",
+      "sentences": [
+        {
+          "text": "Latest reading: 96.69 ft at Fri 11/27 11:30 AM CST (0.5 hours before this briefing).",
+          "records": [
+            "TODA1-obs-stage-20261127T1730Z"
+          ]
+        },
+        {
+          "text": "The river is falling (-1.14 ft over 6 hours, +0.85 ft over 24 hours).",
+          "records": [
+            "TODA1-obs-stage-20261127T1130Z",
+            "TODA1-obs-stage-20261127T1730Z",
+            "TODA1-obs-stage-20261126T1730Z",
+            "TODA1-obs-stage-20261127T1730Z"
+          ]
+        },
+        {
+          "text": "No flooding: 25.31 ft below action stage (122 ft).",
+          "records": [
+            "TODA1-obs-stage-20261127T1730Z"
+          ]
+        },
+        {
+          "text": "The NWS forecast issued Fri 11/27 9:13 AM CST does not expect the river to rise above its current level through Wed 12/2 6:00 AM CST.",
+          "records": [
+            "TODA1-fcst-stage-20261127T1800Z-iss20261127T1513Z"
+          ]
+        },
+        {
+          "text": "NWS forecasts here only account for rain expected about 48 hours past the time they're issued.",
+          "records": []
+        },
+        {
+          "text": "Warning: NWS and USGS readings for this gauge disagree by 1.50 ft. Check both sources.",
+          "records": [
+            "TODA1-obs-stage-20261127T1730Z",
+            "USGS-02465005-obs-stage-20261127T1730Z"
+          ]
+        }
+      ]
+    },
+    {
+      "gauge": "USGS-02465000",
+      "name": "Black Warrior River at Northport (Oliver pool, above the dam)",
+      "sentences": [
+        {
+          "text": "Latest reading: 123.56 ft at Fri 11/27 11:30 AM CST (0.5 hours before this briefing).",
+          "records": [
+            "USGS-02465000-obs-stage-20261127T1730Z"
+          ]
+        },
+        {
+          "text": "The river is falling (-0.57 ft over 6 hours, +0.03 ft over 24 hours).",
+          "records": [
+            "USGS-02465000-obs-stage-20261127T1130Z",
+            "USGS-02465000-obs-stage-20261127T1730Z",
+            "USGS-02465000-obs-stage-20261126T1730Z",
+            "USGS-02465000-obs-stage-20261127T1730Z"
+          ]
+        },
+        {
+          "text": "This gauge has no official flood stages, so its reading can't be compared to flood levels or to readings at other gauges.",
+          "records": [
+            "USGS-02465000-obs-stage-20261127T1730Z"
+          ]
+        },
+        {
+          "text": "NWS does not issue forecasts for this gauge.",
+          "records": []
+        }
+      ]
+    }
+  ]
+}

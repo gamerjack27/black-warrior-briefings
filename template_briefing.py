@@ -35,7 +35,11 @@ def ct(ts):
     """'2026-11-22T17:30:00Z' -> 'Sun 11/22 11:30 AM CST'"""
     dt = datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     local = dt.astimezone(CENTRAL)
-    return local.strftime("%a %m/%d %I:%M %p %Z").replace(" 0", " ")
+    # built by hand so there are no leading zeros (strftime's no-zero flag
+    # is different on Windows and Linux)
+    hour = local.hour % 12 or 12
+    return (f"{local:%a} {local.month}/{local.day} {hour}:{local:%M} "
+            f"{local:%p} {local:%Z}")
 
 
 def signed(x):
