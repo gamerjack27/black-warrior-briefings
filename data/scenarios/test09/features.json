@@ -1,0 +1,96 @@
+[
+  {
+    "gauge": "TODA1",
+    "name": "Black Warrior River at Oliver Lock and Dam (tailwater)",
+    "as_of_utc": "2026-11-29T12:00:00Z",
+    "flags": [
+      "pair_no_matching_time",
+      "nws_usgs_time_mismatch"
+    ],
+    "flood_stages_ft": {
+      "action": 122,
+      "minor": 129,
+      "moderate": 138,
+      "major": 146
+    },
+    "latest_obs": {
+      "stage_ft": 95.73,
+      "valid_utc": "2026-11-29T11:30:00Z",
+      "age_hours": 0.5,
+      "record": "TODA1-obs-stage-20261129T1130Z"
+    },
+    "change_6h": {
+      "ft": 0.14,
+      "records": [
+        "TODA1-obs-stage-20261129T0530Z",
+        "TODA1-obs-stage-20261129T1130Z"
+      ]
+    },
+    "change_24h": {
+      "ft": 0.17,
+      "records": [
+        "TODA1-obs-stage-20261128T1130Z",
+        "TODA1-obs-stage-20261129T1130Z"
+      ]
+    },
+    "trend": "rising",
+    "obs_missing_last_24h": 0,
+    "category_now": "below_action",
+    "next_stage": {
+      "name": "action",
+      "ft_away": 26.27
+    },
+    "forecast": {
+      "issued_utc": "2026-11-28T13:22:00Z",
+      "age_hours": 22.6,
+      "horizon_end_utc": "2026-12-03T12:00:00Z",
+      "peak_stage_ft": 96.0,
+      "peak_valid_utc": "2026-11-30T06:00:00Z",
+      "peak_category": "below_action",
+      "peak_record": "TODA1-fcst-stage-20261130T0600Z-iss20261128T1322Z"
+    },
+    "pair_check": {
+      "pair_gauge": "USGS-02465005",
+      "diff_ft": null,
+      "latest_time_gap_hours": 3.5,
+      "records": [
+        "TODA1-obs-stage-20261129T1130Z"
+      ]
+    }
+  },
+  {
+    "gauge": "USGS-02465000",
+    "name": "Black Warrior River at Northport (Oliver pool, above the dam)",
+    "as_of_utc": "2026-11-29T12:00:00Z",
+    "flags": [
+      "no_forecast_for_gauge"
+    ],
+    "flood_stages_ft": null,
+    "latest_obs": {
+      "stage_ft": 123.34,
+      "valid_utc": "2026-11-29T11:30:00Z",
+      "age_hours": 0.5,
+      "record": "USGS-02465000-obs-stage-20261129T1130Z"
+    },
+    "change_6h": {
+      "ft": 0.0,
+      "records": [
+        "USGS-02465000-obs-stage-20261129T0530Z",
+        "USGS-02465000-obs-stage-20261129T1130Z"
+      ]
+    },
+    "change_24h": {
+      "ft": 0.07,
+      "records": [
+        "USGS-02465000-obs-stage-20261128T1130Z",
+        "USGS-02465000-obs-stage-20261129T1130Z"
+      ]
+    },
+    "trend": "steady",
+    "obs_missing_last_24h": 0,
+    "category_now": null,
+    "next_stage": null,
+    "forecast": null,
+    "pair_check": null
+  }
+]

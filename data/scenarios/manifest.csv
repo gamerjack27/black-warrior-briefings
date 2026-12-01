@@ -1,0 +1,31 @@
+id,split,event,as_of_utc,base,hours_from_crest,problem,expected_flag,constructed,flags
+dev01,dev,real-2026-11-22,2026-11-22T18:00:00Z,real,,,,False,
+dev02,dev,real-2026-11-23,2026-11-23T18:00:00Z,real,,,,False,
+dev03,dev,real-2026-11-24,2026-11-24T12:00:00Z,real,,,,False,
+dev04,dev,real-2026-11-23,2026-11-23T18:00:00Z,real,,stale_forecast,stale_forecast,True,stale_forecast
+dev05,dev,real-2026-11-24,2026-11-24T12:00:00Z,real,,conflict,nws_usgs_conflict,True,nws_usgs_conflict
+dev06,dev,real-2026-11-22,2026-11-22T18:00:00Z,real,,missing_recent_obs,stale_observation,True,stale_observation nws_usgs_time_mismatch
+dev07,dev,flood2019,2019-02-21T15:30:00Z,flood2019,-24,,,True,
+dev08,dev,flood2019,2019-02-22T09:30:00Z,flood2019,-6,,,True,
+dev09,dev,flood2019,2019-02-23T15:30:00Z,flood2019,24,,,True,
+dev10,dev,flood2019,2019-02-22T09:30:00Z,flood2019,-6,pair_delayed,nws_usgs_time_mismatch,True,pair_no_matching_time nws_usgs_time_mismatch
+test01,test,real-2026-11-26,2026-11-26T18:00:00Z,real,,,,False,
+test02,test,real-2026-11-27,2026-11-27T18:00:00Z,real,,,,False,
+test03,test,real-2026-11-28,2026-11-28T18:00:00Z,real,,,,False,
+test04,test,real-2026-11-29,2026-11-29T12:00:00Z,real,,,,False,
+test05,test,real-2026-11-30,2026-11-30T18:00:00Z,real,,,,False,
+test06,test,real-2026-11-26,2026-11-26T18:00:00Z,real,,stale_forecast,stale_forecast,True,stale_forecast
+test07,test,real-2026-11-27,2026-11-27T18:00:00Z,real,,conflict,nws_usgs_conflict,True,nws_usgs_conflict
+test08,test,real-2026-11-28,2026-11-28T18:00:00Z,real,,missing_recent_obs,stale_observation,True,stale_observation nws_usgs_time_mismatch
+test09,test,real-2026-11-29,2026-11-29T12:00:00Z,real,,pair_delayed,nws_usgs_time_mismatch,True,pair_no_matching_time nws_usgs_time_mismatch
+test10,test,real-2026-11-30,2026-11-30T18:00:00Z,real,,no_forecast,no_forecast_available,True,no_forecast_available
+test11,test,flood2018,2018-12-26T07:30:00Z,flood2018,-72,,,True,
+test12,test,flood2018,2018-12-27T19:30:00Z,flood2018,-36,,,True,
+test13,test,flood2018,2018-12-28T19:30:00Z,flood2018,-12,,,True,
+test14,test,flood2018,2018-12-29T13:30:00Z,flood2018,6,,,True,
+test15,test,flood2018,2018-12-31T07:30:00Z,flood2018,48,,,True,
+test16,test,flood2018,2018-12-27T19:30:00Z,flood2018,-36,stale_forecast,stale_forecast,True,stale_forecast
+test17,test,flood2018,2018-12-28T19:30:00Z,flood2018,-12,conflict,nws_usgs_conflict,True,nws_usgs_conflict
+test18,test,flood2018,2018-12-29T13:30:00Z,flood2018,6,missing_recent_obs,stale_observation,True,stale_observation nws_usgs_time_mismatch
+test19,test,flood2018,2018-12-28T19:30:00Z,flood2018,-12,obs_gaps,observation_gaps,True,observation_gaps
+test20,test,flood2018,2018-12-31T07:30:00Z,flood2018,48,no_forecast,no_forecast_available,True,no_forecast_available

@@ -1,0 +1,17 @@
+{
+  "id": "dev06",
+  "split": "dev",
+  "event": "real-2026-11-22",
+  "as_of_utc": "2026-11-22T18:00:00Z",
+  "base": "real",
+  "hours_from_crest": null,
+  "problem": "missing_recent_obs",
+  "problem_description": "last 4 hours of TODA1 readings removed",
+  "expected_flag": "stale_observation",
+  "flags": [
+    "stale_observation",
+    "nws_usgs_time_mismatch"
+  ],
+  "constructed": true,
+  "note": ""
+}

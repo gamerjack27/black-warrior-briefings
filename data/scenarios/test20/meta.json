@@ -1,0 +1,16 @@
+{
+  "id": "test20",
+  "split": "test",
+  "event": "flood2018",
+  "as_of_utc": "2018-12-31T07:30:00Z",
+  "base": "flood2018",
+  "hours_from_crest": 48,
+  "problem": "no_forecast",
+  "problem_description": "all TODA1 forecasts removed",
+  "expected_flag": "no_forecast_available",
+  "flags": [
+    "no_forecast_available"
+  ],
+  "constructed": true,
+  "note": "forecast constructed from observed future readings, not a real NWS forecast"
+}

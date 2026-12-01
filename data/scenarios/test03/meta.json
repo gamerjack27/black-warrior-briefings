@@ -1,0 +1,14 @@
+{
+  "id": "test03",
+  "split": "test",
+  "event": "real-2026-11-28",
+  "as_of_utc": "2026-11-28T18:00:00Z",
+  "base": "real",
+  "hours_from_crest": null,
+  "problem": null,
+  "problem_description": null,
+  "expected_flag": null,
+  "flags": [],
+  "constructed": false,
+  "note": ""
+}

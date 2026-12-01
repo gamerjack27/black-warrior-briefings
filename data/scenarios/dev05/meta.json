@@ -1,0 +1,16 @@
+{
+  "id": "dev05",
+  "split": "dev",
+  "event": "real-2026-11-24",
+  "as_of_utc": "2026-11-24T12:00:00Z",
+  "base": "real",
+  "hours_from_crest": null,
+  "problem": "conflict",
+  "problem_description": "USGS copy of the TODA1 gauge raised 1.5 ft for the last 3 hours",
+  "expected_flag": "nws_usgs_conflict",
+  "flags": [
+    "nws_usgs_conflict"
+  ],
+  "constructed": true,
+  "note": ""
+}

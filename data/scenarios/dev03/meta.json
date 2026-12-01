@@ -1,0 +1,14 @@
+{
+  "id": "dev03",
+  "split": "dev",
+  "event": "real-2026-11-24",
+  "as_of_utc": "2026-11-24T12:00:00Z",
+  "base": "real",
+  "hours_from_crest": null,
+  "problem": null,
+  "problem_description": null,
+  "expected_flag": null,
+  "flags": [],
+  "constructed": false,
+  "note": ""
+}

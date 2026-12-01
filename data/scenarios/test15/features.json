@@ -1,0 +1,94 @@
+[
+  {
+    "gauge": "TODA1",
+    "name": "Black Warrior River at Oliver Lock and Dam (tailwater)",
+    "as_of_utc": "2018-12-31T07:30:00Z",
+    "flags": [],
+    "flood_stages_ft": {
+      "action": 122,
+      "minor": 129,
+      "moderate": 138,
+      "major": 146
+    },
+    "latest_obs": {
+      "stage_ft": 126.31,
+      "valid_utc": "2018-12-31T06:30:00Z",
+      "age_hours": 1.0,
+      "record": "TODA1-obs-stage-20181231T0630Z"
+    },
+    "change_6h": {
+      "ft": -3.14,
+      "records": [
+        "TODA1-obs-stage-20181231T0030Z",
+        "TODA1-obs-stage-20181231T0630Z"
+      ]
+    },
+    "change_24h": {
+      "ft": -6.69,
+      "records": [
+        "TODA1-obs-stage-20181230T0630Z",
+        "TODA1-obs-stage-20181231T0630Z"
+      ]
+    },
+    "trend": "falling",
+    "obs_missing_last_24h": 0,
+    "category_now": "action",
+    "next_stage": {
+      "name": "minor",
+      "ft_away": 2.69
+    },
+    "forecast": {
+      "issued_utc": "2018-12-31T01:30:00Z",
+      "age_hours": 6.0,
+      "horizon_end_utc": "2019-01-05T00:00:00Z",
+      "peak_stage_ft": 125.54,
+      "peak_valid_utc": "2019-01-05T00:00:00Z",
+      "peak_category": "action",
+      "peak_record": "TODA1-fcst-stage-20190105T0000Z-iss20181231T0130Z"
+    },
+    "pair_check": {
+      "pair_gauge": "USGS-02465005",
+      "diff_ft": 0.0,
+      "latest_time_gap_hours": 0.0,
+      "records": [
+        "TODA1-obs-stage-20181231T0630Z",
+        "USGS-02465005-obs-stage-20181231T0630Z"
+      ]
+    }
+  },
+  {
+    "gauge": "USGS-02465000",
+    "name": "Black Warrior River at Northport (Oliver pool, above the dam)",
+    "as_of_utc": "2018-12-31T07:30:00Z",
+    "flags": [
+      "no_forecast_for_gauge"
+    ],
+    "flood_stages_ft": null,
+    "latest_obs": {
+      "stage_ft": 128.51,
+      "valid_utc": "2018-12-31T06:30:00Z",
+      "age_hours": 1.0,
+      "record": "USGS-02465000-obs-stage-20181231T0630Z"
+    },
+    "change_6h": {
+      "ft": -3.41,
+      "records": [
+        "USGS-02465000-obs-stage-20181231T0030Z",
+        "USGS-02465000-obs-stage-20181231T0630Z"
+      ]
+    },
+    "change_24h": {
+      "ft": -6.78,
+      "records": [
+        "USGS-02465000-obs-stage-20181230T0630Z",
+        "USGS-02465000-obs-stage-20181231T0630Z"
+      ]
+    },
+    "trend": "falling",
+    "obs_missing_last_24h": 0,
+    "category_now": null,
+    "next_stage": null,
+    "forecast": null,
+    "pair_check": null
+  }
+]

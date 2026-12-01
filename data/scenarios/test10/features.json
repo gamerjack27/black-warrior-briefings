@@ -1,0 +1,88 @@
+[
+  {
+    "gauge": "TODA1",
+    "name": "Black Warrior River at Oliver Lock and Dam (tailwater)",
+    "as_of_utc": "2026-11-30T18:00:00Z",
+    "flags": [
+      "no_forecast_available"
+    ],
+    "flood_stages_ft": {
+      "action": 122,
+      "minor": 129,
+      "moderate": 138,
+      "major": 146
+    },
+    "latest_obs": {
+      "stage_ft": 96.11,
+      "valid_utc": "2026-11-30T17:30:00Z",
+      "age_hours": 0.5,
+      "record": "TODA1-obs-stage-20261130T1730Z"
+    },
+    "change_6h": {
+      "ft": 0.5,
+      "records": [
+        "TODA1-obs-stage-20261130T1130Z",
+        "TODA1-obs-stage-20261130T1730Z"
+      ]
+    },
+    "change_24h": {
+      "ft": 0.03,
+      "records": [
+        "TODA1-obs-stage-20261129T1730Z",
+        "TODA1-obs-stage-20261130T1730Z"
+      ]
+    },
+    "trend": "rising",
+    "obs_missing_last_24h": 4,
+    "category_now": "below_action",
+    "next_stage": {
+      "name": "action",
+      "ft_away": 25.89
+    },
+    "forecast": null,
+    "pair_check": {
+      "pair_gauge": "USGS-02465005",
+      "diff_ft": 0.0,
+      "latest_time_gap_hours": 0.0,
+      "records": [
+        "TODA1-obs-stage-20261130T1730Z",
+        "USGS-02465005-obs-stage-20261130T1730Z"
+      ]
+    }
+  },
+  {
+    "gauge": "USGS-02465000",
+    "name": "Black Warrior River at Northport (Oliver pool, above the dam)",
+    "as_of_utc": "2026-11-30T18:00:00Z",
+    "flags": [
+      "no_forecast_for_gauge"
+    ],
+    "flood_stages_ft": null,
+    "latest_obs": {
+      "stage_ft": 123.62,
+      "valid_utc": "2026-11-30T17:30:00Z",
+      "age_hours": 0.5,
+      "record": "USGS-02465000-obs-stage-20261130T1730Z"
+    },
+    "change_6h": {
+      "ft": 0.3,
+      "records": [
+        "USGS-02465000-obs-stage-20261130T1130Z",
+        "USGS-02465000-obs-stage-20261130T1730Z"
+      ]
+    },
+    "change_24h": {
+      "ft": 0.3,
+      "records": [
+        "USGS-02465000-obs-stage-20261129T1730Z",
+        "USGS-02465000-obs-stage-20261130T1730Z"
+      ]
+    },
+    "trend": "rising",
+    "obs_missing_last_24h": 0,
+    "category_now": null,
+    "next_stage": null,
+    "forecast": null,
+    "pair_check": null
+  }
+]

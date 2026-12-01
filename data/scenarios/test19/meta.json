@@ -1,0 +1,16 @@
+{
+  "id": "test19",
+  "split": "test",
+  "event": "flood2018",
+  "as_of_utc": "2018-12-28T19:30:00Z",
+  "base": "flood2018",
+  "hours_from_crest": -12,
+  "problem": "obs_gaps",
+  "problem_description": "every other TODA1 reading in the last 24 hours removed",
+  "expected_flag": "observation_gaps",
+  "flags": [
+    "observation_gaps"
+  ],
+  "constructed": true,
+  "note": "forecast constructed from observed future readings, not a real NWS forecast"
+}

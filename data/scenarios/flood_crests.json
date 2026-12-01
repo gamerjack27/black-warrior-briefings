@@ -1,0 +1,18 @@
+{
+  "flood2018": {
+    "nws_crest_utc": "2018-12-28T01:30:00Z",
+    "nws_crest_ft": 138.78,
+    "data_crest_utc": "2018-12-29T07:30:00Z",
+    "data_crest_ft": 135.7,
+    "readings_in_window": 961,
+    "longest_gap_hours": 0.25
+  },
+  "flood2019": {
+    "nws_crest_utc": "2019-02-22T09:30:00Z",
+    "nws_crest_ft": 131.54,
+    "data_crest_utc": "2019-02-22T15:30:00Z",
+    "data_crest_ft": 131.54,
+    "readings_in_window": 961,
+    "longest_gap_hours": 0.25
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "test09",
+  "split": "test",
+  "event": "real-2026-11-29",
+  "as_of_utc": "2026-11-29T12:00:00Z",
+  "base": "real",
+  "hours_from_crest": null,
+  "problem": "pair_delayed",
+  "problem_description": "last 4 hours of USGS-02465005 readings removed",
+  "expected_flag": "nws_usgs_time_mismatch",
+  "flags": [
+    "pair_no_matching_time",
+    "nws_usgs_time_mismatch"
+  ],
+  "constructed": true,
+  "note": ""
+}
