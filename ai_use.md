@@ -47,3 +47,16 @@ Our proposal said we'd keep track of what AI generated, how we checked it, and w
   - First version centered flood scenarios on the crest times from the NWS gauge info. Our real USGS data showed those times are off, so "6 hours after crest" landed while the river was still rising (108 ft). Changed to center on the peak in the actual readings. NWS lists 131.54 ft at 09:30Z for Feb 2019, but USGS hits exactly 131.54 at 15:30Z, which is 6 hours later and looks like a local time labeled as UTC. For Dec 2018, NWS lists 138.78 ft on Dec 28 but USGS peaks at 135.7 ft on Dec 29.
   - Old USGS readings have no real publish time, so the first version treated them as 0 hours old. Changed to assume the ~54 min delay measured on live data.
   - Not an AI error, but logged here: `fetch_usgs.py` on GitHub was accidentally a copy of `normalize.py` from Nov 24 to Dec 1 (a file mix-up on our side). Fixed Dec 1.
+
+## evaluate.py + checker time check + tests/test_checker_times.py (Dec 1)
+
+- **Tool:** Claude
+- **What it made:** `evaluate.py`, which runs the template and the LLM on all 30 scenarios, checks both, and writes the results table, a per-scenario results file, and a blinded scoring sheet for the two human scorers (methods hidden as A/B). Also a clock-time/date check in `checker.py` and 6 tests for it in `tests/test_checker_times.py`.
+- **AI's own tests:** dry run (fake LLM that returns the template's text) on all 30 real scenarios. A fake LLM with a planted wrong time was caught at `--retries 0` and fixed on the second call at `--retries 1`, with 2 attempts recorded. All 23 tests passed.
+- **Our check:** `py -m pytest` (23 passed) and `py evaluate.py --provider dryrun` on all 30 scenarios: every output file written, 378 sentences in the scoring sheet, both methods identical as expected for a dry run. Deleted the dry-run outputs afterward so nobody scores fake briefings.
+- **Corrections:**
+  - Code review found the checker passed briefings with wrong times, ...
+  - The new time check failed 8 of the template's own briefings ...
+  - On our machine, a new test caught that `template_briefing.py` hadn't actually been replaced ...
+  - First real run: the attempt counter counted network retries (Google 503/429 errors) as LLM attempts, so a single-try briefing showed "2 calls". Found on our dev test run and fixed.
+  - Model: gemini-3.8-flash returned 503 (overloaded) and gemini-2.5-flash returned 404 (not available) on the free tier, so we use gemini-3.7-flash.

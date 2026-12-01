@@ -43,9 +43,9 @@ def make_caller(provider, sleep_s, counter):
     from llm_briefing import call_llm
 
     def caller(**kw):
+        counter["calls"] += 1
         for attempt in range(4):
             try:
-                counter["calls"] += 1
                 out = call_llm(**kw)
                 time.sleep(sleep_s)  # stay under free-tier requests-per-minute
                 return out

@@ -65,6 +65,23 @@ To audit any briefing (template or LLM) against its source features file:
 python checker.py data/features/features_2026-11-22T18-00-00Z.json data/briefings/template_2026-11-22T18-00-00Z.json
 ```
 
+### Evaluation
+
+```
+python scenarios.py                                   # builds the 30 scenarios in data/scenarios/
+python evaluate.py --provider dryrun                  # checks the pipeline works, no API key
+python evaluate.py --provider gemini --model <name> --retries 0
+python evaluate.py --provider gemini --model <name> --retries 1
+```
+
+`scenarios.py` needs the flood data first: `python fetch_usgs.py --start 2018-12-18 --end 2019-01-08`, `python fetch_usgs.py --start 2019-02-12 --end 2019-03-04`, `python fetch_usgs.py`, then `python normalize.py`.
+
+`evaluate.py` runs the template and the LLM on every scenario, checks both, and writes `data/eval/results_*.csv`, `summary_*.csv` (the report's results table), and `scoring_sheet_*.csv` for the two human scorers (method hidden as A/B; `scoring_key_*.csv` says which is which). LLM briefings are saved per scenario, so if the free tier's daily limit cuts a run off, rerunning picks up where it stopped.
+
+We report both `--retries 0` and `--retries 1` because the retry sends the checker's complaints back to the LLM, so the checker partly wrote the retried answers.
+
+Flood scenarios (Dec 2018, Feb 2019) use real USGS readings, but their forecasts are constructed from what the river actually did next, since NWS forecasts from then weren't archived. They're labeled in each `meta.json`.
+
 To open the dual-view comparison dashboard (template vs. LLM alongside source records, timestamps, flags, and checker results):
 
 ```
@@ -93,6 +110,8 @@ NWS only serves the current forecast for a gauge, so we save them as they come o
 | `template_briefing.py` | The baseline briefing |
 | `llm_briefing.py` | Constrained, source-grounded LLM briefing generator (OpenAI, Anthropic, Gemini, Ollama) |
 | `checker.py` | Automatic consistency, citation, and data-quality flag checker for briefings |
+| `scenarios.py` | Builds the 30 evaluation scenarios (real replays, floods, planted problems) |
+| `evaluate.py` | Runs both methods on all scenarios, checks them, writes results and the scoring sheet |
 | `app.py` | Streamlit dual-view prototype comparing template vs. LLM briefings alongside sources |
 | `tests/` | Unit tests (`test_template.py` and `test_proposed_method.py`) |
 | `AI_USE.md` | What AI generated for this project and how we checked it |

@@ -11,7 +11,7 @@ changes. Outputs match template_briefing.py's schema and write to data/briefings
 Supported providers (no extra SDKs needed — uses requests):
   - openai    (env: OPENAI_API_KEY,    default model: gpt-4o-mini)
   - anthropic (env: ANTHROPIC_API_KEY, default model: claude-sonnet-4-20250514)
-  - gemini    (env: GEMINI_API_KEY,    default model: gemini-2.5-flash)
+  - gemini    (env: GEMINI_API_KEY,    default model: gemini-3.7-flash)
   - ollama    (local http://localhost:11434, default model: llama3.2)
 """
 
@@ -31,7 +31,7 @@ from template_briefing import OUT_DIR, ct, to_markdown
 DEFAULT_MODELS = {
     "openai": "gpt-4o-mini",
     "anthropic": "claude-sonnet-4-20250514",
-    "gemini": "gemini-3.8-flash",
+    "gemini": "gemini-3.7-flash",
     "ollama": "llama3.2",
 }
 
