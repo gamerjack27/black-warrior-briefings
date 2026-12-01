@@ -31,7 +31,7 @@ from template_briefing import OUT_DIR, ct, to_markdown
 DEFAULT_MODELS = {
     "openai": "gpt-4o-mini",
     "anthropic": "claude-sonnet-4-20250514",
-    "gemini": "gemini-2.5-flash",
+    "gemini": "gemini-3.8-flash",
     "ollama": "llama3.2",
 }
 
@@ -218,8 +218,7 @@ def call_llm(provider, model, system_prompt, user_prompt, api_key=None, base_url
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         resp = requests.post(
             url,
-            params={"key": key},
-            headers={"Content-Type": "application/json"},
+            headers={"Content-Type": "application/json", "x-goog-api-key": key},
             json={
                 "system_instruction": {"parts": [{"text": system_prompt}]},
                 "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
