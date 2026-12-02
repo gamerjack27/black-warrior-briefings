@@ -1,0 +1,80 @@
+{
+  "as_of_utc": "2018-12-29T13:30:00Z",
+  "method": "llm",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "sections": [
+    {
+      "gauge": "TODA1",
+      "name": "Black Warrior River at Oliver Lock and Dam (tailwater)",
+      "sentences": [
+        {
+          "text": "As of Sat 12/29 3:30 AM CST (4.0 hours before this briefing), the river stood at 135.64 ft, which is in minor flood (2.36 ft below the 138 ft moderate flood stage).",
+          "records": [
+            "TODA1-obs-stage-20181229T0930Z"
+          ]
+        },
+        {
+          "text": "River levels have been rising, changing by +0.33 ft over the past 6 hours and +19.88 ft over the past 24 hours.",
+          "records": [
+            "TODA1-obs-stage-20181229T0330Z",
+            "TODA1-obs-stage-20181229T0930Z",
+            "TODA1-obs-stage-20181228T0930Z"
+          ]
+        },
+        {
+          "text": "The NWS forecast issued Sat 12/29 1:30 AM CST does not expect the river to rise above its current level through Thu 1/3 12:00 AM CST.",
+          "records": [
+            "TODA1-fcst-stage-20181229T1800Z-iss20181229T0730Z"
+          ]
+        },
+        {
+          "text": "NWS forecasts here only account for rain expected about 48 hours past the time they were issued.",
+          "records": []
+        },
+        {
+          "text": "Warning: the latest reading is 4.0 hours old.",
+          "records": [
+            "TODA1-obs-stage-20181229T0930Z"
+          ]
+        },
+        {
+          "text": "Warning: the newest NWS and USGS readings are 3.0 hours apart.",
+          "records": [
+            "TODA1-obs-stage-20181229T0930Z",
+            "USGS-02465005-obs-stage-20181229T0930Z"
+          ]
+        }
+      ]
+    },
+    {
+      "gauge": "USGS-02465000",
+      "name": "Black Warrior River at Northport (Oliver pool, above the dam)",
+      "sentences": [
+        {
+          "text": "As of Sat 12/29 6:30 AM CST (1.0 hours before this briefing), the river stood at 137.31 ft.",
+          "records": [
+            "USGS-02465000-obs-stage-20181229T1230Z"
+          ]
+        },
+        {
+          "text": "River levels have been falling, changing by -1.12 ft over the past 6 hours and +4.16 ft over the past 24 hours.",
+          "records": [
+            "USGS-02465000-obs-stage-20181229T0630Z",
+            "USGS-02465000-obs-stage-20181229T1230Z",
+            "USGS-02465000-obs-stage-20181228T1230Z"
+          ]
+        },
+        {
+          "text": "This gauge has no official flood stages.",
+          "records": []
+        },
+        {
+          "text": "Note: NWS does not issue forecasts for this gauge.",
+          "records": []
+        }
+      ]
+    }
+  ],
+  "attempts": 1
+}

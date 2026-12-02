@@ -1,0 +1,68 @@
+{
+  "as_of_utc": "2018-12-31T07:30:00Z",
+  "method": "llm",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "sections": [
+    {
+      "gauge": "TODA1",
+      "name": "Black Warrior River at Oliver Lock and Dam (tailwater)",
+      "sentences": [
+        {
+          "text": "As of Mon 12/31 12:30 AM CST (1.0 hours before this briefing), the river stood at 126.31 ft, which is at action stage (2.69 ft below the 129 ft minor flood stage).",
+          "records": [
+            "TODA1-obs-stage-20181231T0630Z"
+          ]
+        },
+        {
+          "text": "River levels have been falling, changing by -3.14 ft over the past 6 hours and -6.69 ft over the past 24 hours.",
+          "records": [
+            "TODA1-obs-stage-20181231T0030Z",
+            "TODA1-obs-stage-20181231T0630Z",
+            "TODA1-obs-stage-20181230T0630Z"
+          ]
+        },
+        {
+          "text": "Warning: no NWS forecast was available at this time.",
+          "records": []
+        },
+        {
+          "text": "Cross-check with the paired USGS gauge shows a reading difference of 0.0 ft with a time gap of 0.0 hours.",
+          "records": [
+            "TODA1-obs-stage-20181231T0630Z",
+            "USGS-02465005-obs-stage-20181231T0630Z"
+          ]
+        }
+      ]
+    },
+    {
+      "gauge": "USGS-02465000",
+      "name": "Black Warrior River at Northport (Oliver pool, above the dam)",
+      "sentences": [
+        {
+          "text": "As of Mon 12/31 12:30 AM CST (1.0 hours before this briefing), the river stood at 128.51 ft.",
+          "records": [
+            "USGS-02465000-obs-stage-20181231T0630Z"
+          ]
+        },
+        {
+          "text": "River levels have been falling, changing by -3.41 ft over the past 6 hours and -6.78 ft over the past 24 hours.",
+          "records": [
+            "USGS-02465000-obs-stage-20181231T0030Z",
+            "USGS-02465000-obs-stage-20181231T0630Z",
+            "USGS-02465000-obs-stage-20181230T0630Z"
+          ]
+        },
+        {
+          "text": "Note: This gauge has no official flood stages.",
+          "records": []
+        },
+        {
+          "text": "Warning: NWS does not issue forecasts for this gauge.",
+          "records": []
+        }
+      ]
+    }
+  ],
+  "attempts": 1
+}

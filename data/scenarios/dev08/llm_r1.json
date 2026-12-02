@@ -1,0 +1,63 @@
+{
+  "as_of_utc": "2019-02-22T09:30:00Z",
+  "method": "llm",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "sections": [
+    {
+      "gauge": "TODA1",
+      "name": "Black Warrior River at Oliver Lock and Dam (tailwater)",
+      "sentences": [
+        {
+          "text": "As of Fri 2/22 2:30 AM CST (1.0 hours before this briefing), the river stood at 130.06 ft, which is in minor flood stage (7.94 ft away from the 138 ft moderate flood stage).",
+          "records": [
+            "TODA1-obs-stage-20190222T0830Z"
+          ]
+        },
+        {
+          "text": "River levels have been rising, changing by +1.28 ft over the past 6 hours and +4.61 ft over the past 24 hours.",
+          "records": [
+            "TODA1-obs-stage-20190222T0230Z",
+            "TODA1-obs-stage-20190222T0830Z",
+            "TODA1-obs-stage-20190221T0830Z"
+          ]
+        },
+        {
+          "text": "The NWS forecast issued Thu 2/21 9:30 PM CST expects the river to peak at 131.36 ft in minor flood stage around Fri 2/22 12:00 PM CST, and remain below flood levels through Tue 2/26 6:00 PM CST.",
+          "records": [
+            "TODA1-fcst-stage-20190222T1800Z-iss20190222T0330Z"
+          ]
+        },
+        {
+          "text": "NWS forecasts here only account for rain expected about 48 hours past the time they were issued.",
+          "records": []
+        }
+      ]
+    },
+    {
+      "gauge": "USGS-02465000",
+      "name": "Black Warrior River at Northport (Oliver pool, above the dam)",
+      "sentences": [
+        {
+          "text": "As of Fri 2/22 2:30 AM CST (1.0 hours before this briefing), the river stood at 133.68 ft.",
+          "records": [
+            "USGS-02465000-obs-stage-20190222T0830Z"
+          ]
+        },
+        {
+          "text": "River levels have been rising, changing by +0.95 ft over the past 6 hours and +3.05 ft over the past 24 hours.",
+          "records": [
+            "USGS-02465000-obs-stage-20190222T0230Z",
+            "USGS-02465000-obs-stage-20190222T0830Z",
+            "USGS-02465000-obs-stage-20190221T0830Z"
+          ]
+        },
+        {
+          "text": "Note: NWS does not issue forecasts for this gauge.",
+          "records": []
+        }
+      ]
+    }
+  ],
+  "attempts": 1
+}

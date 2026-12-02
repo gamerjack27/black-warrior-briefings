@@ -1,0 +1,5 @@
+split,method,briefings,factual_accuracy_pct,time_accuracy_pct,briefings_with_critical_error,flag_coverage_pct,planted_problems_flagged,checker_pass_rate,mean_attempts
+dev,llm,10,100.0,100.0,0,93.8,4/4,9/10,1.0
+dev,template,10,100.0,100.0,0,100.0,4/4,10/10,
+test,llm,20,100.0,100.0,0,100.0,10/10,20/20,1.0
+test,template,20,100.0,100.0,0,100.0,10/10,20/20,

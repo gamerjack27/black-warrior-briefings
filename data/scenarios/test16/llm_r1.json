@@ -1,0 +1,73 @@
+{
+  "as_of_utc": "2018-12-27T19:30:00Z",
+  "method": "llm",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "sections": [
+    {
+      "gauge": "TODA1",
+      "name": "Black Warrior River at Oliver Lock and Dam (tailwater)",
+      "sentences": [
+        {
+          "text": "As of Thu 12/27 12:30 PM CST (1.0 hours before this briefing), the river stood at 101.09 ft, which is below action stage with no flooding (20.91 ft below the 122 ft action stage).",
+          "records": [
+            "TODA1-obs-stage-20181227T1830Z"
+          ]
+        },
+        {
+          "text": "River levels have been rising, changing by +0.8 ft over the past 6 hours and +2.77 ft over the past 24 hours.",
+          "records": [
+            "TODA1-obs-stage-20181227T1230Z",
+            "TODA1-obs-stage-20181227T1830Z",
+            "TODA1-obs-stage-20181226T1830Z"
+          ]
+        },
+        {
+          "text": "The NWS forecast issued Tue 12/25 9:30 PM CST expects a crest of 135.63 ft (minor flood stage) around Sat 12/29 12:00 AM CST, remaining within this range through Sun 12/30 6:00 PM CST.",
+          "records": [
+            "TODA1-fcst-stage-20181229T0600Z-iss20181226T0330Z"
+          ]
+        },
+        {
+          "text": "NWS forecasts here only account for rain expected about 48 hours past the time they were issued.",
+          "records": []
+        },
+        {
+          "text": "Warning: this forecast is 40.0 hours old and may be out of date.",
+          "records": [
+            "TODA1-fcst-stage-20181229T0600Z-iss20181226T0330Z"
+          ]
+        }
+      ]
+    },
+    {
+      "gauge": "USGS-02465000",
+      "name": "Black Warrior River at Northport (Oliver pool, above the dam)",
+      "sentences": [
+        {
+          "text": "As of Thu 12/27 12:30 PM CST (1.0 hours before this briefing), the river stood at 125.48 ft.",
+          "records": [
+            "USGS-02465000-obs-stage-20181227T1830Z"
+          ]
+        },
+        {
+          "text": "River levels have been steady, changing by 0.0 ft over the past 6 hours and +1.67 ft over the past 24 hours.",
+          "records": [
+            "USGS-02465000-obs-stage-20181227T1230Z",
+            "USGS-02465000-obs-stage-20181227T1830Z",
+            "USGS-02465000-obs-stage-20181226T1830Z"
+          ]
+        },
+        {
+          "text": "Note: NWS does not issue forecasts for this gauge.",
+          "records": []
+        },
+        {
+          "text": "This gauge has no official flood stages.",
+          "records": []
+        }
+      ]
+    }
+  ],
+  "attempts": 1
+}

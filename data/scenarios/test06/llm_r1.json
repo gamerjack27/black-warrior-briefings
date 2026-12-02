@@ -1,0 +1,73 @@
+{
+  "as_of_utc": "2026-11-26T18:00:00Z",
+  "method": "llm",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "sections": [
+    {
+      "gauge": "TODA1",
+      "name": "Black Warrior River at Oliver Lock and Dam (tailwater)",
+      "sentences": [
+        {
+          "text": "As of Thu 11/26 11:30 AM CST (0.5 hours before this briefing), the river stood at 95.84 ft, which is below action stage with no flooding (26.16 ft below the 122 ft action stage).",
+          "records": [
+            "TODA1-obs-stage-20261126T1730Z"
+          ]
+        },
+        {
+          "text": "River levels have been rising, changing by +0.32 ft over the past 6 hours and +0.32 ft over the past 24 hours.",
+          "records": [
+            "TODA1-obs-stage-20261126T1130Z",
+            "TODA1-obs-stage-20261126T1730Z",
+            "TODA1-obs-stage-20261125T1730Z"
+          ]
+        },
+        {
+          "text": "The NWS forecast issued Tue 11/24 6:52 AM CST expects a peak stage of 96.2 ft around Thu 11/26 12:00 PM CST, which is below action stage.",
+          "records": [
+            "TODA1-fcst-stage-20261126T1800Z-iss20261124T1252Z"
+          ]
+        },
+        {
+          "text": "NWS forecasts here only account for rain expected about 48 hours past the time they were issued.",
+          "records": []
+        },
+        {
+          "text": "Warning: this forecast is 53.1 hours old and may be out of date.",
+          "records": [
+            "TODA1-fcst-stage-20261126T1800Z-iss20261124T1252Z"
+          ]
+        }
+      ]
+    },
+    {
+      "gauge": "USGS-02465000",
+      "name": "Black Warrior River at Northport (Oliver pool, above the dam)",
+      "sentences": [
+        {
+          "text": "As of Thu 11/26 11:30 AM CST (0.5 hours before this briefing), the river stood at 123.53 ft.",
+          "records": [
+            "USGS-02465000-obs-stage-20261126T1730Z"
+          ]
+        },
+        {
+          "text": "River levels have been rising, changing by +0.21 ft over the past 6 hours and +0.29 ft over the past 24 hours.",
+          "records": [
+            "USGS-02465000-obs-stage-20261126T1130Z",
+            "USGS-02465000-obs-stage-20261126T1730Z",
+            "USGS-02465000-obs-stage-20261125T1730Z"
+          ]
+        },
+        {
+          "text": "This gauge has no official flood stages.",
+          "records": []
+        },
+        {
+          "text": "NWS does not issue forecasts for this gauge.",
+          "records": []
+        }
+      ]
+    }
+  ],
+  "attempts": 1
+}

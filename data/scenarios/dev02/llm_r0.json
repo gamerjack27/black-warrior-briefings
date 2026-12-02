@@ -1,0 +1,67 @@
+{
+  "as_of_utc": "2026-11-23T18:00:00Z",
+  "method": "llm",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "sections": [
+    {
+      "gauge": "TODA1",
+      "name": "Black Warrior River at Oliver Lock and Dam (tailwater)",
+      "sentences": [
+        {
+          "text": "As of Mon 11/23 11:30 AM CST (0.5 hours before this briefing), the river stood at 95.55 ft, which is below action stage with no flooding (26.45 ft below the 122 ft action stage).",
+          "records": [
+            "TODA1-obs-stage-20261123T1730Z"
+          ]
+        },
+        {
+          "text": "River levels have been steady, changing by +0.06 ft over the past 6 hours and +0.08 ft over the past 24 hours.",
+          "records": [
+            "TODA1-obs-stage-20261123T1130Z",
+            "TODA1-obs-stage-20261123T1730Z",
+            "TODA1-obs-stage-20261122T1730Z"
+          ]
+        },
+        {
+          "text": "The NWS forecast issued Mon 11/23 7:13 AM CST does not expect the river to rise above its current level through Sat 11/28 6:00 AM CST.",
+          "records": [
+            "TODA1-fcst-stage-20261123T1800Z-iss20261123T1313Z"
+          ]
+        },
+        {
+          "text": "NWS forecasts here only account for rain expected about 48 hours past the time they were issued.",
+          "records": []
+        }
+      ]
+    },
+    {
+      "gauge": "USGS-02465000",
+      "name": "Black Warrior River at Northport (Oliver pool, above the dam)",
+      "sentences": [
+        {
+          "text": "As of Mon 11/23 11:30 AM CST (0.5 hours before this briefing), the river stood at 123.29 ft.",
+          "records": [
+            "USGS-02465000-obs-stage-20261123T1730Z"
+          ]
+        },
+        {
+          "text": "River levels have been falling, changing by -0.36 ft over the past 6 hours and -0.21 ft over the past 24 hours.",
+          "records": [
+            "USGS-02465000-obs-stage-20261123T1130Z",
+            "USGS-02465000-obs-stage-20261123T1730Z",
+            "USGS-02465000-obs-stage-20261122T1730Z"
+          ]
+        },
+        {
+          "text": "Note: This gauge has no official flood stages.",
+          "records": []
+        },
+        {
+          "text": "Note: NWS does not issue forecasts for this gauge.",
+          "records": []
+        }
+      ]
+    }
+  ],
+  "attempts": 1
+}
