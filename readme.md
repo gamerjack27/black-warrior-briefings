@@ -5,7 +5,7 @@ CS451 final project (Alternative Case 4). We pull river data for the Black Warri
 1. a fixed template (the baseline), and
 2. an LLM that has to cite the data records it used.
 
-Then we check both for accuracy, how they handle stale/missing/conflicting data, and whether readers understand them.
+Then we check both for accuracy and for how they handle stale, missing, or conflicting data. 
 
 **This is a class project, not an official flood warning.** For real conditions go to https://www.weather.gov/bmx.
 
@@ -19,6 +19,43 @@ Then we check both for accuracy, how they handle stale/missing/conflicting data,
 | TCLA1 | Holt Lock and Dam | NWS, but no forecast has been issued since we started archiving |
 
 Northport reads about 28 ft higher than TODA1 because it's above the dam. Don't compare it to TODA1's flood stages.
+
+## Results
+
+On the 20 held-out test scenarios (model: `gemini-3.5-flash-lite`):
+
+| | Template | LLM |
+|---|---|---|
+| Automatic checker: numbers and times correct | 100% | 100% |
+| Planted data problems flagged | 10/10 | 10/10 |
+| Sentences supported, scored by hand by two of us | 189/189 | 162/166 |
+| Critical errors found by hand | 0 | 2 |
+| Northport "no flood stages, can't be compared" warning fully kept | 20/20 | 0/20 |
+
+So the LLM ties the template on everything the automatic checker measures, but people reading the briefings found two wrong statements about the forecast and a safety warning it kept dropping. By the rule we set in our proposal, the LLM doesn't qualify to replace the template. Full write-up is in our report.
+
+Where the evidence is:
+- `data/eval/summary_r0.csv`, `summary_r1.csv`: automatic results for both runs
+- `data/eval/northport_caveat.md`: the Northport warning check
+- `data/eval/alexgray_scoring_sheet_r0.csv`, `nolanthompson_scoring_sheet_r0.xlsx`: the two hand-scored sheets
+- `data/eval/adjudication.md`: the 2 sentences the scorers disagreed on and how we settled them
+- `data/scenarios/<id>/`: each scenario's input (`features.json`) and both briefings (`template.json`, `llm_r0.json`, `llm_r1.json`)
+
+## Reproducing our results (no API key needed)
+
+The LLM briefings from our runs are saved in the repo, so you can rebuild the results table without calling the LLM:
+
+```
+pip install -r requirements.txt
+python -m pytest
+python scenarios.py
+python evaluate.py --provider gemini --model gemini-3.5-flash-lite --retries 0
+python evaluate.py --provider gemini --model gemini-3.5-flash-lite --retries 1
+```
+
+`evaluate.py` sees the saved briefings and reuses them, so no key and no LLM calls. The table it prints should match `data/eval/summary_r0.csv` and `summary_r1.csv`. All the data the scenarios need is already in `data/raw/`. Use `--redo` only if you want brand new LLM briefings (needs `GEMINI_API_KEY`, and new briefings will differ a bit from ours).
+
+`data/clean/records.csv` keeps growing because the archiver adds a forecast most days (30,882 records when we ran the evaluation). That doesn't change the scenarios, since each one is fixed to a past time.
 
 ## Setup
 
@@ -88,6 +125,13 @@ To open the dual-view comparison dashboard (template vs. LLM alongside source re
 streamlit run app.py
 ```
 
+(On Windows: `py -m streamlit run app.py`.) Pick the snapshot `features_2026-11-22T18-00-00Z.json` (Sun 11/22, 12:00 PM CST). The two briefings show side by side with checker results above each. Expected TODA1 output:
+
+- Template: "Latest reading: 95.47 ft at Sun 11/22 11:30 AM CST (0.5 hours before this briefing). The river is steady (+0.01 ft over 6 hours, -0.16 ft over 24 hours). No flooding: 26.53 ft below action stage (122 ft)."
+- LLM: "As of Sun 11/22 11:30 AM CST (0.5 hours before this briefing), the river stood at 95.47 ft, which is below action stage with no flooding (26.53 ft below the 122 ft action stage)..."
+
+Showing saved briefings works offline. Making a new LLM briefing needs an API key.
+
 ## Running the tests
 
 ```
@@ -113,8 +157,9 @@ NWS only serves the current forecast for a gauge, so we save them as they come o
 | `scenarios.py` | Builds the 30 evaluation scenarios (real replays, floods, planted problems) |
 | `evaluate.py` | Runs both methods on all scenarios, checks them, writes results and the scoring sheet |
 | `app.py` | Streamlit dual-view prototype comparing template vs. LLM briefings alongside sources |
-| `tests/` | Unit tests (`test_template.py` and `test_proposed_method.py`) |
-| `AI_USE.md` | What AI generated for this project and how we checked it |
+| `tests/` | Unit tests (`test_template.py`, `test_proposed_method.py`, `test_checker_times.py`) |
+| `ai_use.md` | What AI generated for this project and how we checked it |
+| `data/eval/` | Results, scoring sheets, and the Northport and adjudication notes |
 
 ## Data notes
 
