@@ -60,3 +60,9 @@ Our proposal said we'd keep track of what AI generated, how we checked it, and w
   - On our machine, a new test caught that `template_briefing.py` hadn't actually been replaced ...
   - First real run: the attempt counter counted network retries (Google 503/429 errors) as LLM attempts, so a single-try briefing showed "2 calls". Found on our dev test run and fixed.
   - Model: gemini-3.8-flash returned 503 (overloaded), gemini-2.5-flash returned 404 (not available), and gemini-3.7-flash returned 503 (overloaded) on the free tier, so we use gemini-3.5-flash-lite.
+
+## Human scoring and manual review (Dec 2-3)
+
+- **Northport caveat review (Jackson, with Claude):** read the Northport section of all 40 LLM test briefings. The LLM never kept the full "can't be compared" warning (0/40) and dropped the whole caveat in 6/20 and 9/20 runs. Details in `data/eval/northport_caveat.md`.
+- **Sentence scoring (Alex and Nolan):** both scored all 355 test sentences blind (without the method key). Agreed on 353/355 (99.4%, Cohen's kappa 0.66). Both caught two LLM errors the automatic checker missed (test03, test04: said the forecast didn't expect a rise when it did). Disagreed on test16/test17 (LLM added "receding"/"remaining within this range", which isn't in the data); resolved by discussion as [N].
+- **Model change:** gemini-3.7-flash returned constant 503 errors on Dec 2, so final runs use gemini-3.5-flash-lite.
