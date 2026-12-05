@@ -45,7 +45,10 @@ Where the evidence is:
 
 The LLM briefings from our runs are saved in the repo, so you can rebuild the results table without calling the LLM:
 
+The virtual environment lines are optional on Windows (and `Activate` can be blocked by PowerShell's script policy), but needed on recent Linux, which blocks `pip install` outside one.
 ```
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python -m pytest
 python scenarios.py
@@ -141,6 +144,7 @@ python -m pytest
 ## The forecast archiver
 
 NWS only serves the current forecast for a gauge, so we save them as they come out. `.github/workflows/archive.yml` runs `archiver.py` every hour on GitHub and commits any new forecast to `data/raw/<gauge>/`. You don't need to run anything for this. To run it by hand: `python archiver.py`, or Actions tab -> Archive NWS forecasts -> Run workflow.
+The schedule was turned off on Dec. 4, 2026 after the evaluation; re-enable it from the Actions tab to keep archiving.
 
 ## Files
 
